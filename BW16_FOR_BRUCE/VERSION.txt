@@ -1,0 +1,18 @@
+=====================================================
+PROJECT: BW16 FOR BRUCE (WiFi Deauther Companion)
+HARDWARE: Realtek RTL8720DN AmebaD (Ai-Thinker BW16)
+VERSION: 1.2
+BUILD TIME: 2026-11-10 12:45:00
+=====================================================
+
+[THONG TIN FIRMWARE]:
+- km0_boot_all.bin      : Bootloader KM0 (4,500 bytes)
+- km0_km4_image2.bin    : Firmware chinh KM0 + KM4 (684,032 bytes)
+- km4_image2_all.bin    : Image KM4 (577,536 bytes)
+- Tinh nang v1.2:
+  + Fix loi quet Wi-Fi khong tra ket qua (scan results empty)
+  + Hieu ung LED RGB doi mau trong 2s khi khoi dong
+  + Bat den xanh la ngay lap tuc khi nhan lenh scan 'sc'
+  + Giu nguyen toan bo co che Deauth 2 chieu, Disassociation & WPA3 SAE Fault Injection
+- Cong cu nap           : upload_image_tool_windows.exe (Realtek AmebaD)
+- Scripts 1-click       : Ho tro tu dong tim cong COM, nap nhanh, xoa sach Flash

@@ -1,0 +1,58 @@
+================================================================================
+          HƯỚNG DẪN NẠP FIRMWARE REALTEK BW16 (RTL8720DN) - BW16 FOR BRUCE
+================================================================================
+
+Bộ công cụ nạp Firmware độc lập (Standalone Flasher) dành cho module BW16 chạy
+firmware hỗ trợ cho dự án Bruce (Deauther / Packet Injection).
+Không cần cài đặt Arduino IDE hay toolchain phức tạp, chỉ cần chạy script nạp 1-click!
+
+--------------------------------------------------------------------------------
+1. DANH SÁCH FILE TRONG GÓI NẠP
+--------------------------------------------------------------------------------
+- 1_Nap_Firmware_BW16_FOR_BRUCE.bat : Script tự động dò cổng COM và nạp firmware nhanh.
+- 1_Nap_Firmware_BW16.bat           : Bản sao rút gọn của script nạp chính.
+- 2_Xoa_Sach_Flash_Va_Nap_Lai.bat   : [KHUYÊN DÙNG] Xóa sạch 100% bộ nhớ Flash cũ
+                                      và nạp mới hoàn toàn. Khắc phục triệt để lỗi
+                                      xung đột phân vùng hoặc treo boot!
+- 3_Xoa_Trang_Flash_BW16.bat        : Tool xóa trắng toàn bộ chip Flash (0xFF)
+                                      về trạng thái xuất xưởng.
+- upload_image_tool_windows.exe     : Công cụ nạp Flash chính thức của Realtek AmebaD.
+- cygwin1.dll                       : Thư viện hỗ trợ thực thi của công cụ nạp.
+- km0_boot_all.bin                  : Bootloader KM0 gốc của module.
+- km4_boot_all.bin                  : Bootloader KM4.
+- km0_km4_image2.bin                : File Firmware chính BW16 for Bruce (Cortex-M23 + Cortex-M33).
+- km4_image2_all.bin                : Phân vùng KM4 Image2.
+- imgtool_flashloader_amebad.bin    : Boot agent hỗ trợ nạp Flash RAM.
+- VERSION.txt                       : Thông tin phiên bản và checksum firmware.
+- HUONG_DAN_NAP_FIRMWARE.txt        : Tài liệu hướng dẫn chi tiết này.
+
+--------------------------------------------------------------------------------
+2. SƠ ĐỒ DÂY KẾT NỐI ĐỂ NẠP FIRMWARE (UART FLASH PINOUT)
+--------------------------------------------------------------------------------
+Nếu bạn dùng Module BW16 rời với mạch nạp USB-TTL (CH340 / CP2102 / FTDI):
+
+   +-------------------+              +----------------------+
+   |    Module BW16    |              |  Mạch Nạp USB to TTL |
+   +-------------------+              +----------------------+
+   | PA07 (Log_TX)     | -----------> | RXD                  |
+   | PA08 (Log_RX)     | <----------- | TXD                  |
+   | GND               | ------------ | GND (Nối Mass chung) |
+   | 3V3 hoặc 5V       | ------------ | 3V3 hoặc 5V (Nguồn)  |
+   +-------------------+              +----------------------+
+
+* Lưu ý: Nếu bạn sử dụng Kit phát triển BW16 đã có sẵn cổng Type-C / MicroUSB,
+  chỉ cần cắm trực tiếp cáp USB vào máy tính mà không cần câu dây rời.
+
+--------------------------------------------------------------------------------
+3. CÁC BƯỚC NẠP FIRMWARE (3 BƯỚC ĐƠN GIẢN)
+--------------------------------------------------------------------------------
+Bước 1: Cắm mạch nạp BW16 vào cổng USB máy tính.
+Bước 2: Mở file "1_Nap_Firmware_BW16_FOR_BRUCE.bat" (hoặc file "2_Xoa_Sach_Flash_Va_Nap_Lai.bat").
+        - Cửa sổ cmd sẽ tự động liệt kê các cổng COM đang nhận trên máy tính.
+        - Nhập số cổng COM của bạn (Ví dụ: 3 hoặc COM3) rồi bấm Enter.
+Bước 3: Đưa BW16 vào chế độ nạp (Download Mode):
+        - Nhấn và GIỮ nút BURN (hoặc chạm chân Log_RX / PA08 xuống GND).
+        - Nhấn nút RST (Reset) một lần rồi THẢ nút RST ra.
+        - Sau đó THẢ nút BURN ra.
+        - Bấm phím bất kỳ trên bàn phím máy tính để tool bắt đầu nạp.
+        - Chờ tiến trình nạp 100% báo [OK], sau đó bấm nút RST trên board để khởi động!
