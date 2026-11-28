@@ -182,7 +182,7 @@ Các thông số phần cứng, tính năng BLE chi tiết và quy trình nạp 
 
 <div align="center">
 
-**BRUCE MOD · NAOYA AI**  
+**BRUCE MOD **  
 *ESP32 · Custom UI · BLE Diagnostics · Embedded Development*
 
 </div>
