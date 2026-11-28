@@ -29,7 +29,8 @@ Mục tiêu của dự án là xây dựng một giao diện gọn, dễ quan s�
 Màn hình hiển thị dòng phiên bản Bruce, biểu tượng kết nối không dây và nhãn **Naoya AI** ở khu vực trung tâm phía dưới.
 
 <p align="center">
-  <img src="assets/naoya-ai-boot-screen.jpg" alt="Màn hình khởi động BRUCE " width="620">
+  <i<img width="960" height="1280" alt="1794764261709_350647220014190883_4731588709726134359_1f1c9b97b711072a6ab1d12297d00858" src="https://github.com/user-attachments/assets/d0d066df-e9cf-450f-ba73-795999cf39bc" />
+>
 </p>
 
 ### Menu bộ công cụ BLE
